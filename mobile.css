@@ -15,8 +15,9 @@
   button, .btn, nav.m a { min-height: 44px; touch-action: manipulation; }
   .hb, .ico, .az button, .nv button { min-width: 44px; min-height: 44px; }
   .tsw { grid-template-columns: none; grid-auto-columns: 44px; grid-auto-flow: column; }
-  .tsw::before { width: 44px; }
-  .tsw button { width: 44px; height: 44px; min-height: 44px; }
+  .tsw::before { display: none; }
+  .tsw button { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+  .tsw button.on { background: var(--prg, var(--pr)); color: var(--onp, var(--on)); }
   nav.m { padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
   dialog { width: min(94vw, 760px); max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
   .tile:hover, .set:hover, .opt:hover, .btn:hover { transform: none; }
