@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0b0820">
+<title>Teacher panel · Lexoy</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lexoyTeacherTheme')||'vivid'}catch(e){document.documentElement.dataset.theme='vivid'}</script>
+<script src="teacher.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="teacher.css">
+<link rel="stylesheet" href="mobile.css">
+</head><body>
+<header class="top"><div><a class="logo" href="index.html"><i>L</i>Lexoy Teacher</a><span class="pill" id="who"></span><span class="sp"></span>
+<div class="tsw" id="tsw" role="group" aria-label="Theme">
+<button type="button" data-th="light" title="Light theme" aria-label="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button type="button" data-th="vivid" title="Vivid theme" aria-label="Vivid theme"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></button>
+<button type="button" data-th="dark" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button type="button" data-th="studio" title="Studio theme" aria-label="Studio theme"><svg viewBox="0 0 24 24"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/><path d="M10 9v6h4"/></svg></button></div>
+<button class="btn" id="logout">Sign out</button></div></header>
+<main>
+<section class="panel form-panel"><div class="eyebrow">TEACHER WORKSPACE</div><h1>Question papers</h1>
+<p class="muted intro">Create and schedule a multiple-choice exam on Lexica or Othoy. Students see results after submitting; archived exams become practice papers.</p>
+<form id="examForm"><input type="hidden" id="examId">
+<div class="grid">
+<div class="field"><label for="title">Exam title</label><input id="title" maxlength="100" required placeholder="e.g. English · Mock test 01"></div>
+<div class="field"><label for="site">Website</label><select id="site"><option value="lexica">Lexica</option><option value="othoy">Othoy</option></select></div>
+<div class="field"><label for="description">Instructions <span class="muted">(optional)</span></label><textarea id="description" maxlength="500" placeholder="Tell students what they should know before starting."></textarea></div>
+<div class="schedule"><div class="field"><label for="duration">Time limit <span class="muted">(minutes)</span></label><input id="duration" type="number" min="1" max="180" value="30" required></div>
+<fieldset class="date-time"><legend>Students can start</legend><label>Date<input id="startDate" type="date" required></label><label>Time<input id="startTime" type="time" required></label></fieldset>
+<fieldset class="date-time"><legend>Exam closes</legend><label>Date<input id="endDate" type="date" required></label><label>Time<input id="endTime" type="time" required></label></fieldset></div></div>
+<div class="section-head"><div><div class="eyebrow">BUILD YOUR PAPER</div><h2>Questions</h2></div><span class="sp"></span><span class="muted question-limit">Up to 80 questions</span></div>
+<div id="questions"></div>
+<div class="add-question-row"><button class="btn add-question" type="button" id="addQuestion"><span aria-hidden="true">＋</span> Add another question</button></div>
+<div class="actions"><button class="btn primary" id="saveExam" type="submit">Save draft</button><button class="btn" type="button" id="publish" hidden>Publish exam</button><button class="btn" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
+<p class="message" id="formMsg" role="status" aria-live="polite"></p></form></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">SCHEDULE & RESULTS</div><h2>Your exams</h2></div><span class="sp"></span><button class="btn" id="refresh">Refresh</button></div><div id="exams" class="empty">Loading…</div><div id="results"></div></section>
+</main><script src="panel.js"></script></body></html>
