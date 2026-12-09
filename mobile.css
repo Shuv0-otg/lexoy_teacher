@@ -1,4 +1,4 @@
-/* Shared small-screen layout and rendering costs. Desktop styles stay unchanged. */
+/* Touch-friendly layouts shared by each project's pages. */
 @media (max-width: 760px) {
   html { scroll-padding-top: 68px; }
   body { overflow-x: hidden; overflow-x: clip; }
@@ -6,25 +6,30 @@
   header.top > div, header.bar > div { gap: 8px; padding-inline: 12px; flex-wrap: wrap; }
   header.top .back-home, header.bar .back-home { order: -3; white-space: nowrap; text-decoration: none; }
   header.top .hr { flex-wrap: wrap; }
-  main, .wrap { width: 100%; max-width: 100%; padding-left: 12px; padding-right: 12px; }
-  .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
-  .scr, .tblwrap, .scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  img, video, canvas { max-width: 100%; }
-  input, select, textarea { font-size: 16px; }
-  button, .btn, nav.m a { min-height: 42px; touch-action: manipulation; }
+  main, .wrap { width: 100%; max-width: 100%; min-width: 0; padding-left: 12px; padding-right: 12px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { min-width: 0; }
+  .scr, .tblwrap, .scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  img, video, canvas { max-width: 100%; height: auto; }
+  input, select, textarea { min-width: 0; font-size: 16px; }
+  button, .btn, nav.m a { min-height: 44px; touch-action: manipulation; }
+  .hb, .ico, .az button, .nv button { min-width: 44px; min-height: 44px; }
+  .tsw { grid-template-columns: none; grid-auto-columns: 44px; grid-auto-flow: column; }
+  .tsw::before { width: 44px; }
+  .tsw button { width: 44px; height: 44px; min-height: 44px; }
+  nav.m { padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  dialog { width: min(94vw, 760px); max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
   .tile:hover, .set:hover, .opt:hover, .btn:hover { transform: none; }
-  .hb, .ico, .az button, .nv button { min-width: 40px; min-height: 40px; }
-  dialog { width: min(94vw, 760px); }
   body::before { animation: none !important; }
   .mix, .mix::before, .mix::after, .mix * { animation: none !important; }
   header.top, header.bar, nav.m, .card, .panel, .tile, .stat, .kpi, .opt, .set, .drw { backdrop-filter: none !important; }
 }
 @media (max-width: 420px) {
   header.top > div, header.bar > div { gap: 6px; padding-inline: 10px; }
-  header.top .logo, header.bar .logo { font-size: 19px; }
+  header.top .logo { font-size: 19px; }
   .card, .panel { padding: 15px; }
   .row, .actions { gap: 7px; }
-  #lexicaProfileTop { width: 34px; height: 34px; margin-left: 0; }
+  #lexicaProfileTop { width: 44px; height: 44px; margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
